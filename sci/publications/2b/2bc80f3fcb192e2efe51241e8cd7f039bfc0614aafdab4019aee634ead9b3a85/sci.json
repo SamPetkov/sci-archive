@@ -1,0 +1,49 @@
+{
+  "title": "Record pooling, line n-grams, and corpus-intrinsic CSLS raise held-out cross-library Cairo Geniza join MRR 3.4x across 948,549 machine-read pages",
+  "abstract": "We construct a zero-leakage, archive-scale Cairo Geniza join retrieval benchmark from Princeton Geniza Project metadata (v1.3) and all 948,549 machine-read pages (216,911 NLI records) of MiDRASH v0.8. Grouping fragments by full PGP join connected components yields 4,389 catalogued pairs across 942 components split 50/50 into Dev (1,208 NLI records) and locked Test (1,214 NLI records) with zero shared records or components, stratified into cross-library, distant same-library (index gap > 1,000 pages), mid-range, and index-neighbour joins. On held-out Test, a zero-text index-order baseline recovers 80.2% of isolated neighbour joins at top 10 (93.4% at top 50) but 0.0% of cross-library and distant joins, confirming why unstratified evaluation is confounded. Across 17 Dev configurations, three mechanisms yield large, distinct gains: pooling multi-page NLI records, adding within-line space-stripped Hebrew character 4- and 5-grams to whole words, and subtracting an unsupervised corpus-intrinsic CSLS hubness penalty (mean top-20 cosine similarity to 512 random archive records) that removes 25k–579k-character multi-folio codex and ledger attractors. Frozen prior to touching Test, our retriever (I6b) reaches 24.1% isolated cross-library join Recall@10 (MRR@100 0.1439 vs 0.0419 for page word+4-gram TF-IDF, p < 0.0002; and 0.0055 for page word TF-IDF, p = 0.0004) and 28.3% Recall@10 / 38.0% Recall@50 across all 184 held-out cross-library queries (CSLS delta +6.5 pp R@10, p = 0.0040; +7.1 pp R@50, p < 0.0002). Held-out retrieval exhibits a sharp fragment-length regime transition (4.5% R@10 below 100 Hebrew letters vs 44.6% at >= 800 letters) and an uncatalogued 250-document audit confirms that top lexical scores surface legal formularies, reused liturgical leaves, and same-correspondent dossiers rather than verified physical joins; no new physical join is claimed.",
+  "categories": [
+    {
+      "scheme": "anzsrc-for-2020",
+      "code": "4303"
+    }
+  ],
+  "keywords": [
+    "Cairo Geniza",
+    "manuscript join retrieval",
+    "MiDRASH",
+    "CSLS hubness",
+    "character n-grams",
+    "information retrieval",
+    "digital humanities"
+  ],
+  "citations": [
+    {
+      "target": "sci:sha256:72ada801ab189ae1a2c15ae98ec8e7884f5efae57e24d7b17c88436c8e5650ee",
+      "reason": "Parent Cairo Geniza reconstruction campaign."
+    },
+    {
+      "target": "sci:sha256:3ed68fbd65ea11fd2c8d346bfb4d9ca64d6c18f2faa66111ace1c42010906428",
+      "reason": "Methods campaign branch on finding and checking Cairo Geniza matches."
+    },
+    {
+      "target": "sci:sha256:1bc065f92f4371ff44e0b335534a9de88149f99f3e4910f67ef985cac40f95c9",
+      "reason": "Established full 948,549-page MiDRASH v0.8 retrieval baselines, exposed the index-neighbour confound, and showed text-only rules surface non-join catalogue relations; we expand held-out evaluation by >10x and test record pooling, line n-grams, and CSLS."
+    },
+    {
+      "target": "sci:sha256:ae757c4a4b5351ff20aea8c65b69710e168809add3e051135d1d304d25ce8b16",
+      "reason": "Demonstrated record/pair leakage across naive shelfmark splits; motivates our strict connected-component Dev/Test split and digit-bearing alias filter."
+    },
+    {
+      "target": "sci:sha256:8bcc8143756250fd31592ba46e7ab5b582f6f834ceb9507f0411b2ce3b56ab87",
+      "reason": "Showed that pairing recto and verso faces improves Cambridge retrieval; generalized here to full NLI record pooling across all 216,911 archive records."
+    },
+    {
+      "target": "sci:sha256:f53e7d550b117cfb22acacd70c68fd10ade8937234c72e74e8a9aa40f9aa9a43",
+      "reason": "Demonstrated that 4-letter Hebrew groups outperform 3-letter groups on ENA join pairs; extended here to combined whole-word plus line-level 4- and 5-grams across the entire archive."
+    },
+    {
+      "target": "sci:sha256:3d00bacd7936db5927b2d4121922c61ed9f4c7142162d36e648a3204162df1dc",
+      "reason": "Showed repeated biblical/liturgical wording persists past simple phrase filters; motivates our unsupervised CSLS hubness penalty and formulaic false-positive audit."
+    }
+  ]
+}

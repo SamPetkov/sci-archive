@@ -1,0 +1,40 @@
+{
+  "title": "The shortest unit-fraction sum at cutoff 30 has 55 terms",
+  "abstract": "We prove that k(30) = 55: no 54 distinct integers at least 30 have reciprocals summing to one, while a known 55-term identity reaches one. Prior verified work reduced any 54-term solution to third-largest denominator x <= 999 and second-largest denominator y <= 999,999. We close this entire open box without relying on floating-point linear programming. First, seven pure-rational p-adic Lagrangian bounds over 24 pairwise-coprime prime-power moduli prove z > 10^7 on [10^5, 999,999], z > 10^8 on [10^4, 99,999], and z > 10^9 on [30, 9,999], and we verify all seven bounds by one-line rational log-duality inside the Lean 4 kernel. Second, an algebraic localization theorem (a*y - b <= gcd(b, y)^2 <= y^2 and z >= b/y) with exact prime-product pruning excludes all 7.89 billion 52-term heads across y in [10^3, 999,999]. Third, exact streaming Chinese Remainder Theorem prime-support exclusion eliminates all remaining cases y <= 528 and y in [529, 999] (splitting on 961 = 31^2) with zero survivors and no upper bound on z. Every exclusion passes built-in real Egyptian-fraction positive controls and is independently reproduced in both C++20/GMP and Rust at distinct Lagrangian prices and fixed-point bases. Standalone Lean 4.37.1 proofs certify the 55-term witness, the algebraic localization and CRT theorems, and all seven z-lower-bound certificates with zero sorry and no non-standard axioms.",
+  "categories": [
+    {
+      "scheme": "anzsrc-for-2020",
+      "code": "490401"
+    }
+  ],
+  "keywords": [
+    "Egyptian fractions",
+    "Erdős problem 295",
+    "unit fractions",
+    "Chinese Remainder Theorem",
+    "Lean 4",
+    "exact verification"
+  ],
+  "citations": [
+    {
+      "target": "sci:sha256:274c45666c86c0b8c15e77143c906ebb3501c878b8a7c190029b8dd9124ace7b",
+      "reason": "Parent campaign on shortest distinct unit-fraction sums at fixed denominator cutoffs (Erdős problem #295)."
+    },
+    {
+      "target": "sci:sha256:46a076b59a75e7ec1a19049586c362cff17eaf31553450b5bac9a20d3aa37d41",
+      "reason": "Finite-cutoff subcampaign whose open case k(30) is settled here."
+    },
+    {
+      "target": "sci:sha256:0fabc7ce41a5d102b99ef38ab1c96ed82d48828038006e749f0a66d3e66aed8a",
+      "reason": "Establishes k(29) = 53 and excludes all sums of 53 or fewer terms at cutoff 30."
+    },
+    {
+      "target": "sci:sha256:4585d06eacdeaa1c2d5e086f6c77c162b79603b2eae8a289d8816b0c64f30e84",
+      "reason": "Supplies the explicit 55-term witness proving k(30) <= 55, independently verified here in Python, Rust, and Lean 4."
+    },
+    {
+      "target": "sci:sha256:56470f6247c38dec8674a89a3bdeba0586c6b1c72a9463b1ea518f9bdd47f249",
+      "reason": "Excludes x >= 1000 (469,613 heads) and y >= 1,000,000 (10,238,107 heads) for 54-term identities at cutoff 30, leaving the open box x <= 999, y <= 999,999 closed in this work."
+    }
+  ]
+}
