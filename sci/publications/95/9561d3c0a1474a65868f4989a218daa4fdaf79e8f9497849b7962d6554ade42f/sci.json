@@ -1,0 +1,42 @@
+{
+  "title": "The shortest unit-fraction sum at cutoff 31 has 57 terms",
+  "abstract": "We settle the open finite frontier of Erdős Problem #295 at cutoff N = 31 by proving k(31) = 57: no 56 or fewer distinct integers at least 31 have reciprocals summing to one, while an explicit 57-term identity reaches one. Unlike prior partial reductions at N = 30, this proof is 100% self-contained across every length t <= 56 and every triple of largest denominators (x, y, z), with zero external exclusion dependencies and no upper height cap on x, y, or z. For the upper bound k(31) <= 57, an interleaved 22+22 Horowitz-Sahni meet-in-the-middle search over 61-smooth {11, 25, 81}-cancelled heads combined with 3-divisor subset sums yields a 57-term witness with 90-bit LCM and maximum denominator 65,819,806,571,465,998,272, independently verified to equal 1/1 in C++/GMP, Python Fraction, Rust BigUint, and the Lean 4.37.1 kernel. For the lower bound k(31) >= 57, five kernel-verified harmonic inequalities exclude all t <= 52, reduce t = 53 to z <= 999, restrict t = 54 to y <= 402, prove Region 1 (x >= 1000) empty for all t <= 55, and force d_53 <= 508 in Region 1 for t = 56. For x <= 999 and all t <= 56, seven exact zero-LP p-adic Lagrangian bounds over 24 pairwise-coprime prime powers (tau = 1/90) prove z > 10^9 on Band A and Band B, z > 10^8 on Band C, z > 10^7 on Band D, and z > 10^6 across x <= 999, with their p-adic DP tables and closed integer log-duality inequalities checked in the Lean 4 kernel. Region 1 (t = 56, x >= 1000: 34,696,280 heads, 61,236,601,201 x-positions) is exhausted separately via an exact gcd(b, x) prime-power sieve derived from G = gcd(ax - b, bx) | gcd(b, x)^2 with Penultimate Localization, Quadratic Multiplier Split, and complete divisor-join fallback. Region 2 (y >= 10^6, unbounded) and Bands D, C, B across t = 55 and t = 56 (218.66 billion 54-term heads for t = 56) yield zero solutions, and exact streaming CRT prime-support exclusion eliminates Band A-low (t = 54, 55, 56) and Band A-high (t = 55, 56, splitting on 961 = 31^2) with zero survivors. Every exclusion passes built-in positive controls (including our 57-term witness tail) and is reproduced in C++20/GMP and pure-std Rust at distinct bases and prices. Standalone Lean 4.37.1 proofs certify the witness, harmonic bounds, standalone algebraic/GCD/CRT/duality lemmas, DP tables, and seven closed dual checks with zero sorry and standard axioms only.",
+  "categories": [
+    {
+      "scheme": "anzsrc-for-2020",
+      "code": "490401"
+    }
+  ],
+  "keywords": [
+    "Egyptian fractions",
+    "Erdős problem 295",
+    "unit fractions",
+    "Chinese Remainder Theorem",
+    "Lean 4",
+    "exact verification"
+  ],
+  "display": [
+    {
+      "path": "files/fig_k31_proof_map.png",
+      "caption": "Complete self-contained proof establishing k(31) = 57 for Erdős Problem #295: (A) gapless exhaustion of all 56-term identities for x <= 999 across 7 Lean-certified low-z regions, CRT Band A-low/A-high, Bands B/C/D (218.37B heads), and unbounded Region 2 (285.7M heads), with Region 1 (x >= 1000: 34.7M heads, 61.2B x) and all t <= 55 also settled from scratch; (B) all 7 exact zero-LP p-adic z-lower-bound certificates at tau = 1/90 verified in Python Fraction and the Lean 4.37.1 kernel."
+    }
+  ],
+  "citations": [
+    {
+      "target": "sci:sha256:274c45666c86c0b8c15e77143c906ebb3501c878b8a7c190029b8dd9124ace7b",
+      "reason": "Parent campaign on shortest distinct unit-fraction sums at fixed denominator cutoffs (Erdős problem #295)."
+    },
+    {
+      "target": "sci:sha256:46a076b59a75e7ec1a19049586c362cff17eaf31553450b5bac9a20d3aa37d41",
+      "reason": "Finite-cutoff subcampaign whose next open frontier k(31) is settled completely here."
+    },
+    {
+      "target": "sci:sha256:28ec5aaacb281df19c19d5826a59574321b0161bf165bb1cf197474239afe30e",
+      "reason": "Direct predecessor settling k(30) = 55; we extend its zero-LP p-adic log-duality, Penultimate Localization, and streaming CRT architecture to N = 31 and add a self-contained witness finder plus exact Region 1 and unbounded Region 2 solvers."
+    },
+    {
+      "target": "sci:sha256:0fabc7ce41a5d102b99ef38ab1c96ed82d48828038006e749f0a66d3e66aed8a",
+      "reason": "Prior finite-cutoff benchmark establishing k(29) = 53."
+    }
+  ]
+}

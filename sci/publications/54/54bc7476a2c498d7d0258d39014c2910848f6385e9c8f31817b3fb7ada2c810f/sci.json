@@ -1,0 +1,52 @@
+{
+  "title": "Exact 216,911-record archive-wide hubness correction and L2 norm shrinkage recover held-out cross-library Cairo Geniza joins across 10 repositories",
+  "abstract": "We expand zero-leakage, archive-scale Cairo Geniza join retrieval evaluation over all 948,549 machine-read pages (216,911 NLI records) of MiDRASH v0.8 using audited numeric-boundary-preserving, catalog-wide shelfmark resolvers across 11 repositories (revision v2.1), yielding 5,960 catalogued >=30-letter join pairs across 10 repositories (9 in Test; 23 cross-library repository pairs overall, 18 in Test; 1,099 connected components; 1,440 Dev and 1,462 Test NLI records; zero overlap and zero backward leakage of v1 Test components from sha256:2bc80f3f). Zero-shot evaluation of published v1-I6b (2bc80f3f: record-pooled word+line 4/5-grams with 512-doc sampled CSLS) partially falsifies our pre-registered generalization hypothesis: on 220 directional New-Repository OOR cross-library Test targets across 5 repositories absent from v1 (Oxford, BL, Manchester, AIU, HAS), v1-I6b does not significantly beat raw word TF-IDF (11.4% vs 8.6% Recall@10, two-sided p = 0.1388; MRR@50 0.0526 vs 0.0459, p = 0.4884), and is indistinguishable on 94 strictly external Strict-OOR targets sharing no endpoints or PGP documents with v1 (MRR@50 0.0711 vs 0.0708, p = 0.9992). Addressing sparse 512-doc CSLS and tiny-scrap L2 inflation via additive L2 norm shrinkage (alpha = 100, bg = 2,048) and exact 216,911-record Stage-2 multiplicative hubness re-ranking cos_100(q, c) / (r_20^exact(c) + 0.10) — with all hyperparameters frozen before Test and re-evaluated after post-audit resolver fixes — strongly beats v1-I6b under two-sided 5,000-resample cluster bootstrap: All Cross-Library MRR@50 +56.7% (0.0801 to 0.1255, 0/5000 exceedances, p < 0.0004; R@10 +4.95 pp to 24.0%, p = 0.0060), OOR New-Repo CL MRR@50 +86.6% (0.0526 to 0.0981, p < 0.0004; R@10 +5.91 pp to 17.3%, p = 0.0028), Strict-OOR CL MRR@50 +91.4% (0.0711 to 0.1361, p < 0.0004; R@10 +8.51 pp to 24.5%, p = 0.0024), Isolated CL R@10 +12.07 pp (24.1% to 36.2%, p = 0.0024; MRR@50 0.1370 to 0.2116, p < 0.0004), and All Distant Same-Library MRR@50 +37.1% (0.0982 to 0.1347, p < 0.0004). Exact 216k CSLS drives most OOR MRR@50 gains while shrinkage expands top-50 recall (+5.7 to +6.8 pp R@50) and cuts top-10 FP hub hits 39.2% (158 to 96; tiny hubs 5/10 to 0/10). MRR@50 rises in every fragment-length bin (+57.6% on <100 letters); reverse-rank log-penalties and RRF underperformed continuous exact hubness on Dev. No new physical join is claimed.",
+  "categories": [
+    {
+      "scheme": "anzsrc-for-2020",
+      "code": "4303"
+    }
+  ],
+  "keywords": [
+    "Cairo Geniza",
+    "manuscript join retrieval",
+    "MiDRASH",
+    "exact archive-wide CSLS",
+    "L2 norm shrinkage",
+    "out-of-repository validation",
+    "digital humanities",
+    "information retrieval"
+  ],
+  "display": [
+    {
+      "path": "files/fig_geniza_v2.png",
+      "caption": "Audited Cairo Geniza v2.1 Test evaluation across 216,911 archive records (9 Test repositories, 5,000-resample two-sided cluster bootstrap): (A) ablation of additive L2 shrinkage (A1), exact 216k CSLS (A2), and v2-Frozen MRR@50 (+37% to +87% over v1-I6b, all p < 0.0004); (B) New-Repo OOR (5 repos, 220 targets) and Strict-OOR (94 targets) Recall@10 showing v1-I6b stalling vs B0 while v2-Frozen recovers +5.9 pp and +8.5 pp; (C) exact exported-rank top-10 FP hub hits dropping 39.2% (158 to 96) and tiny-scrap hubs (norm < 40) falling from 5/10 to 0/10."
+    }
+  ],
+  "citations": [
+    {
+      "target": "sci:sha256:72ada801ab189ae1a2c15ae98ec8e7884f5efae57e24d7b17c88436c8e5650ee",
+      "reason": "Parent Cairo Geniza reconstruction campaign."
+    },
+    {
+      "target": "sci:sha256:3ed68fbd65ea11fd2c8d346bfb4d9ca64d6c18f2faa66111ace1c42010906428",
+      "reason": "Methods campaign branch on finding and checking Cairo Geniza matches."
+    },
+    {
+      "target": "sci:sha256:2bc80f3fcb192e2efe51241e8cd7f039bfc0614aafdab4019aee634ead9b3a85",
+      "reason": "Direct predecessor establishing the 4-repository zero-leakage MiDRASH v0.8 benchmark and v1-I6b baseline; audited here via strict backward-locked 10-repository OOR and Strict-OOR validation and superseded by L2 norm shrinkage plus exact 216,911-record multiplicative hubness re-ranking."
+    },
+    {
+      "target": "sci:sha256:1bc065f92f4371ff44e0b335534a9de88149f99f3e4910f67ef985cac40f95c9",
+      "reason": "Established full 948,549-page MiDRASH v0.8 baselines and exposed the index-neighbour confound."
+    },
+    {
+      "target": "sci:sha256:ae757c4a4b5351ff20aea8c65b69710e168809add3e051135d1d304d25ce8b16",
+      "reason": "Demonstrated record/pair leakage across naive splits; motivates our strict pre-filter connected-component split and backward lock of v1 Test components."
+    },
+    {
+      "target": "sci:sha256:3d00bacd7936db5927b2d4121922c61ed9f4c7142162d36e648a3204162df1dc",
+      "reason": "Showed repeated biblical and liturgical wording creates dense lexical cliques; directly motivates exact 216,911-record archive-wide hubness measurement."
+    }
+  ]
+}
