@@ -1,0 +1,47 @@
+{
+  "title": "Exact determination of k(33) = 60, the tight bracket 58 <= k(32) <= 59, and harmonic-gap scaling for Erdős Problem #295",
+  "abstract": "Let k(N) be the minimum number of distinct integers d_i >= N whose reciprocals sum to 1 (Erdős Problem #295). Following our self-contained proof of k(31) = 57, we establish two main theorems and analyze the harmonic-gap threshold governing finite cutoffs N = 25..36. First, we prove k(33) = 60 with 100% self-contained coverage across every length t <= 59 and every unbounded triple of largest denominators (x, y, z): an explicit 60-term witness (110-bit LCM, max 11,237,066,224,617,179,344,320) proves k(33) <= 60, while exact harmonic bounds, seven kernel-verified zero-LP p-adic log-duality z-lower-bound certificates (tau = 1/95), exact gcd(b, x) prime-power sieving for Region 1 (x >= 1000, where harmonic bounds force d_56 <= 150: 116,657 heads, 57,945,845 x-positions), unbounded Region 2 plus Bands D/C/B (6.076 billion 57-term heads for t = 59), and streaming CRT prime-support exclusion for Band A-low and Band A-high (splitting on 961 = 31^2) eliminate all t <= 59 with zero solutions (~3.1 min in C++20/GMP). Second, we prove the tight 1-term bracket 58 <= k(32) <= 59 via an explicit 59-term witness (90-bit LCM, max 125,815,515,523,776) and complete self-contained exclusion of all t <= 57 (0 solutions across Region 1, Region 2, Bands B-D, and Band A-low/A-high), together with the kernel-verified numerical inequality H(32..85) + 1/1000 + 1/1001 + 1/1002 > 1 showing that the fixed-tail (x >= 1000) harmonic estimate yields no cap below 1000 on d_55 at t = 58 (while the 4-tail inequality yields d_55 <= 2651). Third, exact rational harmonic evaluation across N = 25..36 compares the proved cap threshold Delta(N) < 1/1000 + 1/1001 + 1/1002 (N = 25, 32, 36) with observed computational scaling (36x fewer BCD+R2 heads at N = 33 than N = 31; partial N = 34 exclusions—7 z-certs plus Region 1 with 15,160,548 heads, 130x larger than N = 33—without resolving k(34)). Both witnesses are fully verified in four systems (C++20/GMP, Python Fraction, Rust BigUint, Lean 4.37.1). Two independent implementations of the shared mathematical reductions—C++20/GMP and pure-std Rust at distinct decimal bases (10^17, 10^13, 10^12, 10^15) and distinct Lagrangian prices, compiled with overflow checks—match all 15 head-enumeration stages to the last digit with zero survivors. Standalone Lean 4.37.1 (zero Mathlib, zero sorry, zero native_decide) verifies both witnesses, all harmonic bounds, algebraic/GCD/CRT/duality lemmas, DP tables, and all 14 closed z-bound certificates.",
+  "categories": [
+    {
+      "scheme": "anzsrc-for-2020",
+      "code": "490401"
+    }
+  ],
+  "keywords": [
+    "Egyptian fractions",
+    "Erdős problem 295",
+    "unit fractions",
+    "harmonic gap",
+    "Chinese Remainder Theorem",
+    "Lean 4",
+    "exact verification"
+  ],
+  "display": [
+    {
+      "path": "files/fig_k33_resonance_proof.png",
+      "caption": "Exact determination of k(33) = 60, tight bracket 58 <= k(32) <= 59, and harmonic-gap scaling for Erdős Problem #295: (A) exact harmonic gap Delta(N) = 1 - H(N..N+m(N)-1) for N = 25..36 showing the Region-1 fixed-tail threshold Delta < 2.997e-3 (N = 25, 32, 36) versus the large gap at N = 33; (B) complete gapless log-log exhaustion map for N = 33 (t = 59, x <= 999) with unbounded z; (C) all 14 Lean 4.37.1 kernel-verified zero-LP z-lower-bound certificates for N = 33 (tau = 1/95) and N = 32 (tau = 1/92)."
+    }
+  ],
+  "citations": [
+    {
+      "target": "sci:sha256:274c45666c86c0b8c15e77143c906ebb3501c878b8a7c190029b8dd9124ace7b",
+      "reason": "Parent campaign on shortest distinct unit-fraction sums at fixed denominator cutoffs (Erdős Problem #295)."
+    },
+    {
+      "target": "sci:sha256:46a076b59a75e7ec1a19049586c362cff17eaf31553450b5bac9a20d3aa37d41",
+      "reason": "Finite-cutoff subcampaign whose frontiers at N = 33 (exact) and N = 32 (tight 1-term bracket plus fixed-tail harmonic threshold obstruction) are addressed here."
+    },
+    {
+      "target": "sci:sha256:9561d3c0a1474a65868f4989a218daa4fdaf79e8f9497849b7962d6554ade42f",
+      "reason": "Direct predecessor settling k(31) = 57; we generalize its self-contained Region 1, unbounded Region 2, streaming CRT, and Lean 4 kernel framework to N = 33 and N = 32 and analyze the harmonic-gap threshold behind the 36x head-count drop at N = 33."
+    },
+    {
+      "target": "sci:sha256:28ec5aaacb281df19c19d5826a59574321b0161bf165bb1cf197474239afe30e",
+      "reason": "Prior finite-cutoff proof establishing k(30) = 55."
+    },
+    {
+      "target": "sci:sha256:0fabc7ce41a5d102b99ef38ab1c96ed82d48828038006e749f0a66d3e66aed8a",
+      "reason": "Prior finite-cutoff benchmark establishing k(29) = 53."
+    }
+  ]
+}
