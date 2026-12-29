@@ -1,0 +1,56 @@
+{
+  "title": "Hubness-squared exact 216,911-record 2-hop archive graph diffusion improves out-of-repository and isolated Cairo Geniza join retrieval across 16 repositories",
+  "abstract": "We advance zero-leakage, archive-scale Cairo Geniza join retrieval over all 948,549 pages (216,911 NLI records) of MiDRASH v0.8 beyond published v2.1 (sha256:54bc7476) via: (1) systematic Dev-only ablations of 12 Stage-1 lexical/weighting variants and Stage-2 page-max/reverse-rank heuristics, and (2) single-query-invariant hubness-squared 2-hop archive graph diffusion over a top-200 Stage-2 pool, evaluated one-shot on the untouched v2.1 locked 10-repository Test benchmark (4,116 directional targets, 1,462 queries) and an audited zero-Dev-leakage External Holdout spanning 6 newly mapped repositories (RNL, Strasbourg, NLI, Vienna, Geneva, HUC) plus CUL Or.1081 and Manchester JRL C/Gaster (65 pairs, 130 targets, 16 repositories total). On Dev, HTR letter folding, skip-5-grams, tighter DF caps, higher IDF powers, binary/BM25 TF, page_max_cos, and rev_rank degraded cross-library retrieval; word bigrams (58.2M vs 10.4M features) raised Dev Stage-2 cross-library R@50 but trailed word+line 4/5-grams on all cross-library Dev MRR@50 metrics at 4x DF-table RAM. Computing exact 216,911-record top-20 neighbor sets for q and each top-200 candidate c in one archive pass (Pass 4) yields sharp Test separation (median non-circular shared-neighbor cosine gcos = 0.4490 on multi-fragment CL joins, 0.2342 on v2-relative isolated joins, vs 0.0000 on unlabelled candidates). Scoring cos_100(q,c)/(r_20(c)+0.10)^1.3 + 0.005*gcos(q,c)/(r_20(c)+0.10)^2.0 (v3-Frozen, locked before Test) beats v2-Frozen (5,000-resample two-sided cluster bootstrap, unadjusted) on OOR-NewRepo CL (MRR@50 +23.3% to 0.1210, p=0.0036; R@10 +3.64 pp, p=0.0020; R@50 +5.00 pp, p=0.0008), Strict-OOR CL (R@10 +4.26 pp, p=0.0292; R@50 +6.38 pp, p=0.0080; MRR@50 +22.7%, p=0.0604), v2-relative Iso-CL (MRR@50 +16.6% to 0.2468, p=0.0080; expanded-label N=56: +17.2%, p=0.0100; R@50 +6.90 pp, bootstrap p=0.0328, sign test p=0.125), All-CL R@50 (+5.45 pp to 39.6%, 0/5000, p_+1=0.0004), and All-Dist (R@10 +2.09 pp, R@50 +3.82 pp, 0/5000; MRR@50 +0.0034 n.s., falsifying its +0.005 threshold). Top-10 unlabelled hub hits drop 24.0% under frozen labels (96 to 73; 22.6% expanded: 93 to 72; 0/10 tiny). On the External Holdout, v3-Frozen beats v1-I6b on Ext-All-CL MRR@50 (+37.35%, 0/5000), misses its R@10 threshold (-4.05 pp, falsified), and raises point R@50/MRR@50 over v2-Frozen across all slices (n.s. at M=10-30). No physical join is claimed.",
+  "categories": [
+    {
+      "scheme": "anzsrc-for-2020",
+      "code": "4303"
+    }
+  ],
+  "keywords": [
+    "Cairo Geniza",
+    "manuscript join retrieval",
+    "MiDRASH",
+    "2-hop archive graph diffusion",
+    "exact archive-wide hubness",
+    "out-of-repository validation",
+    "digital humanities",
+    "information retrieval"
+  ],
+  "display": [
+    {
+      "path": "files/fig_geniza_v3.png",
+      "caption": "Locked one-shot Cairo Geniza v3 Test & 6-New-Repository External Holdout evaluation over 216,911 archive records (5,000-resample two-sided cluster bootstrap, unadjusted): (A) locked v2.1 Test MRR@50 ablation ladder from v1-I6b and v2-Frozen through Pool-200 and super-linear hubness (p=1.3) to full v3-Frozen hubness-squared 2-hop archive diffusion (+17% to +24% on v2-relative Iso-CL / Iso-CL OOR / OOR-NewRepo CL, p <= 0.0080; expanded-label Iso-CL N=56 +17.2%, p=0.0100); (B) Recall@50 across locked v2.1 Test (+3.8 to +6.4 pp, all p <= 0.0080) and the zero-shot 6-new-repo External Holdout (RNL, Strasbourg, NLI, Vienna, Geneva, HUC; +4.1 pp Ext-All-CL, +15.0 pp Ext-StrictExt-CL, n.s. vs v2 at M=10-16); (C) exact exported-rank top-10 unlabelled hub hits dropping 24.0% below v2-Frozen under frozen labels (96 to 73; -22.6% under expanded v2 U v3 labels: 93 to 72; -53.8% vs v1-I6b) with 0/10 tiny-scrap hubs."
+    }
+  ],
+  "citations": [
+    {
+      "target": "sci:sha256:72ada801ab189ae1a2c15ae98ec8e7884f5efae57e24d7b17c88436c8e5650ee",
+      "reason": "Parent Cairo Geniza reconstruction campaign."
+    },
+    {
+      "target": "sci:sha256:3ed68fbd65ea11fd2c8d346bfb4d9ca64d6c18f2faa66111ace1c42010906428",
+      "reason": "Methods campaign branch on finding and checking Cairo Geniza matches."
+    },
+    {
+      "target": "sci:sha256:54bc7476a2c498d7d0258d39014c2910848f6385e9c8f31817b3fb7ada2c810f",
+      "reason": "Direct predecessor (Cairo Geniza v2.1-audited, T4_v2Frozen) establishing the locked 10-repository zero-leakage benchmark, additive L2 norm shrinkage (alpha=100), and 1-hop exact 216k multiplicative ratio re-ranking over top-50 candidates; preserved untouched as locked Test baseline and superseded on OOR/Strict-OOR/Isolated CL, Recall@50, and unlabelled hub suppression by hubness-squared 2-hop archive graph diffusion."
+    },
+    {
+      "target": "sci:sha256:2bc80f3fcb192e2efe51241e8cd7f039bfc0614aafdab4019aee634ead9b3a85",
+      "reason": "Original 4-repository zero-leakage MiDRASH v0.8 benchmark and v1-I6b baseline evaluated here alongside v2-Frozen on the new 6-repository External Holdout."
+    },
+    {
+      "target": "sci:sha256:1bc065f92f4371ff44e0b335534a9de88149f99f3e4910f67ef985cac40f95c9",
+      "reason": "Established full 948,549-page MiDRASH v0.8 baselines and exposed the index-neighbour confound."
+    },
+    {
+      "target": "sci:sha256:ae757c4a4b5351ff20aea8c65b69710e168809add3e051135d1d304d25ce8b16",
+      "reason": "Demonstrated record/pair leakage across naive splits; motivates our zero-Dev-leakage External Holdout construction."
+    },
+    {
+      "target": "sci:sha256:3d00bacd7936db5927b2d4121922c61ed9f4c7142162d36e648a3204162df1dc",
+      "reason": "Showed repeated biblical and liturgical wording creates dense lexical cliques; motivates stronger inverse-squared hubness damping on 2-hop archive diffusion."
+    }
+  ]
+}
