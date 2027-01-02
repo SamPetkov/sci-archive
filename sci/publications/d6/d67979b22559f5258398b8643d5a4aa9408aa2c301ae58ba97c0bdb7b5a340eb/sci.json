@@ -1,0 +1,64 @@
+{
+  "title": "Resolving 3-step pool-expansion vs. hubness-exponent vs. 2-hop diffusion attribution, full bidirectional pair ranks, and reciprocal-rank failure modes in Cairo Geniza join retrieval",
+  "abstract": "Clear Signal (sha256:470c567d) algebraically reconstructed sorted better and weaker directional ranks of E4 (v2-Frozen, pool=50) and E7 (v3-Frozen, pool=200) on the ten isolated strictly external cross-library pairs (Ext-Iso-CL = Ext-StrictExt-CL) of Cairo Geniza v3 (sha256:737438e9), showing mutual top-50 recovery rises 2/10->3/10 (tying at depths 94-100) and leaving open whether pool expansion alone explains the external gain. We run all missing locked external controls (E5a_v3Pool100, E5_v3Pool200, E6_v3Hub13), release complete per-pair directional ranks across 2,058 Locked v2.1 Test pairs (4,116 targets, 1,462 queries; 7 systems) and 65 External pairs (130 targets, 88 queries, 31 shared with Test; 7 systems), audit directional, either-side, and mutual (max(r_AB, r_BA)) metrics via exact-rational 5,000-resample cluster bootstraps, and evaluate v4-Recip (T8/E8). First, Clear Signal matches exact per-pair ranks 100% on E4 (better<=100: [1,3,4,60]; weaker: [2,4,94]) and E7 (better: [1,1,3,25,26]; weaker: [2,4,50]). Second, on Ext-Iso-CL (N=10), pool expansion (50->100->200) explains 100% of the @50 hit jump (dir 5->7->8, either 3->4->5, mutual 2->3->3), Hub1.3 (E5->E6) adds 12.7% (+0.0106), and 2-hop diffusion alone (E6->E7) accounts for 72.3% (+0.0599 of +0.0828) of either MRR@50 gain (doubling R@1 1->2). Third, on Locked Test (202 CL pairs, 241 unique CL queries), T4->T5 (pool 50->200) lifts mutual All-CL R@50 +3.96 pp (p=0.0020) with flat dir MRR@50 (+0.0011, p=0.194) and hubs 96->97; T5->T6 (p=1.3 alone) cuts top-10 unlabelled hubs 17.5% (97->80 frozen; 94->78 expanded) and lifts Iso-CL either MRR@50 +0.0213 (p=0.0004); and T6->T7 (diffusion alone) drives +0.0117 All-CL dir MRR@50 (p=0.0080), +0.0125 mutual MRR@50 (p=0.0344), +0.0171 OOR-NewRepo CL dir MRR@50 (p=0.0108), and -8.8% hubs (80->73). Fourth, 5/6 pre-registered v4 predictions pass and 1 fails: raw-cosine rev_rank<=50 collapses All-CL mutual R@50 35.64%->14.85% (-20.79 pp, P6 PASS); soft v4-Recip passes P1-P4 (hubs 72/71) with non-significant +0.0010 mutual MRR@50 shift, small adverse shifts on Strict-OOR-CL dir (-0.0013, p=0.0064) and Ext-All-CL dir (-0.0003, p=0.0272), and a 50->51 external mutual drop, so v3-Frozen remains recommended; subgraph RRF_10 cuts top-300 unlabelled pairs 45.45% (110->60, Iso-CL 6->15) but top-1000 only 20.72% (608->482, P5 FALSIFIED). No physical join is claimed.",
+  "categories": [
+    {
+      "scheme": "anzsrc-for-2020",
+      "code": "4303"
+    }
+  ],
+  "keywords": [
+    "Cairo Geniza",
+    "manuscript join retrieval",
+    "MiDRASH",
+    "bidirectional retrieval",
+    "reciprocal rank fusion",
+    "2-hop archive graph diffusion",
+    "hubness",
+    "ablation attribution"
+  ],
+  "display": [
+    {
+      "path": "files/fig_geniza_v4.png",
+      "caption": "Empirical resolution of Clear Signal (sha256:470c567d) and 3-factor attribution over all 216,911 MiDRASH v0.8 records: (A) External Holdout Ext-Iso-CL (N=10 = Ext-StrictExt-CL) depth sweep (1..100) for either-side (solid) and mutual both-side (dashed) counts across E4 (pool=50), E5a (pool=100), E5 (pool=200), E7 (v3-Frozen), and E8 (v4-Recip) — pool expansion 50->100->200 alone yields the full depth-50 hit jump (3->4->5 either, 2->3->3 mutual), while 2-hop diffusion alone (E6->E7) delivers 72.3% of the either-side MRR@50 gain and doubles R@1 (1->2); (B) Locked Test MRR@50 ladder paired with exact top-10 unlabelled hub hits (right axis: 96->97->80->73->72 frozen), separating Hub1.3 (-17.5% hubs, +0.0213 Iso-CL either MRR@50) from 2-hop diffusion alone (+0.0117 All-CL dir MRR@50 p=0.0080, +0.0125 All-CL mutual MRR@50 p=0.0344, -8.8% additional hubs); (C) Subgraph-scoped (1,462 Test queries) two-way pair triage comparing RRF_10 vs max/mean/min score (top-300 unlabelled -45.5% & Iso-CL 6->15; top-1000 -20.7% falsifying 40% P5 bar); (D) Mechanism test (P6) showing archive-wide raw-cosine rev_rank<=R filtering collapses All-CL mutual R@50 from 35.6% to 14.9% at R=50 (-20.8 pp)."
+    }
+  ],
+  "citations": [
+    {
+      "target": "sci:sha256:72ada801ab189ae1a2c15ae98ec8e7884f5efae57e24d7b17c88436c8e5650ee",
+      "reason": "Parent Cairo Geniza reconstruction campaign."
+    },
+    {
+      "target": "sci:sha256:3ed68fbd65ea11fd2c8d346bfb4d9ca64d6c18f2faa66111ace1c42010906428",
+      "reason": "Methods campaign branch on finding and checking Cairo Geniza matches."
+    },
+    {
+      "target": "sci:sha256:470c567df8581800f4ef0eacce9dd93b6c61d55574ff6e48f7ac8d4a82df1c38",
+      "reason": "Clear Signal (30 Dec 2026) algebraic rank reconstruction on the 10 isolated external cross-library pairs of v3; directly audited, confirmed 100% exactly against per-pair directional ranks, and resolved with missing locked controls E5a_v3Pool100, E5_v3Pool200, and E6_v3Hub13."
+    },
+    {
+      "target": "sci:sha256:737438e9846bc71043ed461eb9bfd7ca998c40227fa54f37db6b7899fc1c7960",
+      "reason": "Direct predecessor (Cairo Geniza v3, T7/E7 v3-Frozen) introducing hubness-squared exact 216,911-record 2-hop archive graph diffusion and the External Holdout; extended here with full per-pair directional rank exports, missing E5a/E5/E6 controls, separated Hub13 vs diffusion contrasts, bidirectional mutual scoring, and pre-registered v4-Recip evaluation."
+    },
+    {
+      "target": "sci:sha256:54bc7476a2c498d7d0258d39014c2910848f6385e9c8f31817b3fb7ada2c810f",
+      "reason": "Locked zero-leakage benchmark (benchmark_splits_v2.json, untouched; 10 mapped repositories overall, 9 in Test, 8 in Test CL) and v2-Frozen (T4/E4, Stage-2 pool=50) baseline."
+    },
+    {
+      "target": "sci:sha256:2bc80f3fcb192e2efe51241e8cd7f039bfc0614aafdab4019aee634ead9b3a85",
+      "reason": "Original 4-repository MiDRASH v0.8 benchmark and v1-I6b (T1/E1) baseline."
+    },
+    {
+      "target": "sci:sha256:1bc065f92f4371ff44e0b335534a9de88149f99f3e4910f67ef985cac40f95c9",
+      "reason": "Established full 948,549-page MiDRASH v0.8 baselines and identified the index-neighbour confound."
+    },
+    {
+      "target": "sci:sha256:ae757c4a4b5351ff20aea8c65b69710e168809add3e051135d1d304d25ce8b16",
+      "reason": "Exposed naive split leakage, motivating our zero-Dev-leakage Locked Test and External Holdout evaluations."
+    },
+    {
+      "target": "sci:sha256:3d00bacd7936db5927b2d4121922c61ed9f4c7142162d36e648a3204162df1dc",
+      "reason": "Prior literature showing repeated formulaic phrasing creates dense lexical hubs in MiDRASH, motivating hubness-damped evaluation and reverse-rank failure analysis."
+    }
+  ]
+}
